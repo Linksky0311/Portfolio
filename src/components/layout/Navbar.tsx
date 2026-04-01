@@ -14,6 +14,8 @@ const links = [
   { name: "Contact", href: "#contact" }
 ];
 
+import ThemeToggle from "./ThemeToggle";
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -34,7 +36,7 @@ export default function Navbar() {
   return (
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 sm:px-12",
-      isScrolled ? "py-4 bg-black/60 backdrop-blur-xl border-b border-white/10" : "py-8 bg-transparent"
+      isScrolled ? "py-4 bg-background/60 backdrop-blur-xl border-b border-border" : "py-8 bg-transparent text-foreground"
     )}>
       <motion.div 
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 origin-left z-[60]" 
@@ -46,23 +48,29 @@ export default function Navbar() {
           HANEUL<span className="text-blue-500">.</span>
         </Link>
 
-        {/* Desktop Links */}
+        {/* Desktop Links & Toggle */}
         <div className="hidden md:flex items-center gap-10">
-          {links.map(link => (
-            <Link 
-              key={link.name} 
-              href={link.href} 
-              className="text-sm font-medium text-white/70 hover:text-white transition-colors"
-            >
-              {link.name}
-            </Link>
-          ))}
+          <div className="flex items-center gap-10">
+            {links.map(link => (
+              <Link 
+                key={link.name} 
+                href={link.href} 
+                className="text-sm font-medium text-foreground/70 hover:text-foreground transition-colors"
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
+          <ThemeToggle />
         </div>
 
-        {/* Mobile Toggle */}
-        <button onClick={() => setIsOpen(!isOpen)} className="md:hidden p-2">
-          {isOpen ? <X /> : <Menu />}
-        </button>
+        {/* Mobile Toggle Group */}
+        <div className="flex items-center gap-4 md:hidden">
+          <ThemeToggle />
+          <button onClick={() => setIsOpen(!isOpen)} className="p-2">
+            {isOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}

@@ -26,7 +26,7 @@ const stacks = [
 
 export default function TechStack() {
   return (
-    <section id="stack" className="section-padding bg-black/30">
+    <section id="stack" className="section-padding bg-background transition-colors">
       <div className="max-w-7xl mx-auto">
         <div className="mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Tech Stack</h2>
@@ -40,7 +40,7 @@ export default function TechStack() {
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="p-8 rounded-3xl bg-neutral-900/50 border border-white/5"
+              className="p-8 rounded-3xl glass border border-border"
             >
               <div className="flex items-center gap-4 mb-8">
                 <div className="p-3 bg-blue-500/10 rounded-xl border border-blue-500/20 text-blue-400">

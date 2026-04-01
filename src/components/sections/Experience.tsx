@@ -38,7 +38,7 @@ export default function Experience() {
         <div className="h-1 w-20 bg-blue-500 rounded-full" />
       </div>
 
-      <div className="relative border-l border-white/10 ml-6 space-y-12">
+      <div className="relative border-l border-border ml-6 space-y-12">
         {experience.map((item, idx) => (
           <motion.div
             key={idx}
@@ -48,11 +48,11 @@ export default function Experience() {
             transition={{ delay: idx * 0.1 }}
             className="relative pl-10"
           >
-            <div className="absolute -left-[21px] top-0 w-10 h-10 bg-neutral-900 border border-white/10 rounded-full flex items-center justify-center text-blue-400">
+            <div className="absolute -left-[21px] top-0 w-10 h-10 bg-background border border-border rounded-full flex items-center justify-center text-blue-400">
               {item.icon}
             </div>
             
-            <div className="bg-white/5 p-6 rounded-2xl border border-white/5 hover:border-white/10 transition-all">
+            <div className="glass p-6 rounded-2xl border border-border hover:border-blue-500/30 transition-all">
               <span className="text-xs font-semibold uppercase tracking-wider text-blue-500 mb-2 block">
                 {item.type}
               </span>
@@ -60,7 +60,7 @@ export default function Experience() {
                 <h3 className="text-xl font-bold">{item.title}</h3>
                 <span className="text-sm text-muted-foreground whitespace-nowrap">{item.date}</span>
               </div>
-              <p className="font-medium text-white/80 mb-2">{item.company}</p>
+              <p className="font-medium mb-2">{item.company}</p>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {item.details}
               </p>
