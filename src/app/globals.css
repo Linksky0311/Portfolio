@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  --color-background: #0a0a0a;
+  --color-foreground: #ededed;
+  --color-primary: #3b82f6;
+  --color-secondary: #1f2937;
+  --color-accent: #8b5cf6;
+  --color-muted: #262626;
+  --color-muted-foreground: #a3a3a3;
+  --color-border: #333333;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(to right, #60a5fa, #a855f7, #ec4899);
+  }
+
+  .section-padding {
+    padding: 5rem 1.5rem;
+  }
+  
+  @media (min-width: 640px) {
+    .section-padding {
+      padding: 5rem 3rem;
+    }
+  }
+  
+  @media (min-width: 768px) {
+    .section-padding {
+      padding: 5rem 6rem;
+    }
+  }
+}
